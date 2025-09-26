@@ -1,0 +1,52 @@
+{
+  "canisters": {
+    "icrc1_index": {
+      "type": "custom",
+      "build": [
+        "bazel build //rs/ledger_suite/icrc1/index-ng:index_ng_canister.wasm.gz"
+      ],
+      "wasm": "../../../../bazel-bin/rs/ledger_suite/icrc1/index-ng/index_ng_canister.wasm.gz",
+      "candid": "../../../ledger_suite/icrc1/index-ng/index-ng.did",
+      "shrink": false
+    },
+    "icrc1_ledger": {
+      "type": "custom",
+      "build": [
+        "bazel build //rs/ledger_suite/icrc1/ledger:ledger_canister.wasm.gz"
+      ],
+      "wasm": "../../../../bazel-bin/rs/ledger_suite/icrc1/ledger/ledger_canister.wasm.gz",
+      "candid": "../../../ledger_suite/icrc1/ledger/ledger.did",
+      "shrink": false
+    },
+    "ckbtc_minter": {
+      "type": "custom",
+      "build": [
+        "bazel build //rs/bitcoin/ckbtc/minter:ckbtc_minter"
+      ],
+      "wasm": "../../../../bazel-bin/rs/bitcoin/ckbtc/minter/ckbtc_minter.wasm.gz",
+      "candid": "../minter/ckbtc_minter.did",
+      "shrink": false
+    },
+    "btc_checker": {
+      "type": "custom",
+      "build": [
+        "bazel build //rs/bitcoin/checker:btc_checker_canister"
+      ],
+      "wasm": "../../../../bazel-bin/rs/bitcoin/checker/btc_checker_canister.wasm.gz",
+      "candid": "../../checker/btc_checker_canister.did",
+      "shrink": false
+    }
+  },
+  "defaults": {
+    "build": {
+      "packtool": "",
+      "args": ""
+    }
+  },
+  "networks": {
+    "local": {
+      "bind": "127.0.0.1:8000",
+      "type": "ephemeral"
+    }
+  }
+}

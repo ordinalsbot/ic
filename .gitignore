@@ -142,5 +142,7 @@ profile.json
 
 test_tmpdir/**
 
+**bitcoin_data**
+
 # Bare metal deployment secrets files
 zh2-dll01.csv
